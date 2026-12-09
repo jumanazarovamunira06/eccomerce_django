@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma #{{ order.pk }}{% endblock %}
+{% block content %}
+<a href="{% url 'orders:list' %}" class="small">&larr; Buyurtmalarim</a>
+<div class="card mt-3"><div class="card-body">
+  <h1 class="h4">Buyurtma #{{ order.pk }} <span class="badge bg-secondary">{{ order.get_status_display }}</span></h1>
+  <p class="mb-1"><b>F.I.Sh.:</b> {{ order.full_name }}</p>
+  <p class="mb-1"><b>Telefon:</b> {{ order.phone }}</p>
+  <p><b>Manzil:</b> {{ order.address }}</p>
+  <table class="table">
+    <thead><tr><th>Mahsulot</th><th>Narx</th><th>Soni</th><th>Jami</th></tr></thead>
+    <tbody>
+    {% for item in order.items.all %}
+      <tr><td>{{ item.product.name }}</td><td>{{ item.price }}</td><td>{{ item.quantity }}</td><td>{{ item.subtotal }}</td></tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><th colspan="3">Umumiy</th><th>{{ order.total }} so'm</th></tr></tfoot>
+  </table>
+</div></div>
+{% endblock %}

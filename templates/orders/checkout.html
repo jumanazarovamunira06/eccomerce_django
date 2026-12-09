@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Buyurtma berish{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Buyurtma berish</h1>
+<div class="row g-4">
+  <div class="col-md-7">
+    <form method="post" class="card card-body">{% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <input class="form-control" type="text" name="{{ field.html_name }}" id="{{ field.id_for_label }}" value="{{ field.value|default:'' }}" required>
+          {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-success">Tasdiqlash</button>
+    </form>
+  </div>
+  <div class="col-md-5">
+    <ul class="list-group">
+      {% for item in cart_items %}
+        <li class="list-group-item d-flex justify-content-between"><span>{{ item.product.name }} × {{ item.quantity }}</span><span>{{ item.subtotal }}</span></li>
+      {% endfor %}
+      <li class="list-group-item d-flex justify-content-between fw-bold"><span>Jami</span><span>{{ total }} so'm</span></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

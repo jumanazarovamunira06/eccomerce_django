@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<div class="card card-body">
+  <h1 class="h4">{{ user.get_full_name|default:user.username }}</h1>
+  <p class="text-muted mb-1">Login: {{ user.username }}</p>
+  {% if user.email %}<p class="text-muted">Email: {{ user.email }}</p>{% endif %}
+  <h2 class="h6 mt-3">So'nggi buyurtmalar</h2>
+  <ul class="list-unstyled">
+    {% for order in orders %}
+      <li><a href="{% url 'orders:detail' order.pk %}">#{{ order.pk }}</a> — {{ order.get_status_display }}, {{ order.total }} so'm</li>
+    {% empty %}
+      <li class="text-muted">Buyurtma yo'q.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

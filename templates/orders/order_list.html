@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Buyurtmalarim{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Buyurtmalarim</h1>
+<table class="table bg-white">
+  <thead><tr><th>#</th><th>Sana</th><th>Holat</th><th>Summa</th></tr></thead>
+  <tbody>
+  {% for order in orders %}
+    <tr>
+      <td><a href="{% url 'orders:detail' order.pk %}">#{{ order.pk }}</a></td>
+      <td>{{ order.create_at|date:"d.m.Y H:i" }}</td>
+      <td>{{ order.get_status_display }}</td>
+      <td>{{ order.total }} so'm</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4" class="text-muted">Hali buyurtma yo'q.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

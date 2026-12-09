@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Savat{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Savat</h1>
+{% if cart_items %}
+<table class="table bg-white align-middle">
+  <thead><tr><th>Mahsulot</th><th>Narx</th><th style="width:180px">Soni</th><th>Jami</th><th></th></tr></thead>
+  <tbody>
+  {% for item in cart_items %}
+    <tr>
+      <td><a href="{% url 'products:detail' item.product.pk %}">{{ item.product.name }}</a></td>
+      <td>{{ item.product.price }}</td>
+      <td>
+        <form action="{% url 'orders:cart_update' item.product.pk %}" method="post" class="d-flex gap-1">{% csrf_token %}
+          <input type="number" name="quantity" value="{{ item.quantity }}" min="0" class="form-control form-control-sm">
+          <button class="btn btn-outline-secondary btn-sm">OK</button>
+        </form>
+      </td>
+      <td>{{ item.subtotal }}</td>
+      <td>
+        <form action="{% url 'orders:cart_remove' item.product.pk %}" method="post">{% csrf_token %}
+          <button class="btn btn-outline-danger btn-sm">O'chirish</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<div class="d-flex justify-content-between align-items-center">
+  <span class="fs-5">Umumiy: <b>{{ total }} so'm</b></span>
+  <a href="{% url 'orders:checkout' %}" class="btn btn-success">Buyurtma berish</a>
+</div>
+{% else %}
+<p class="text-muted">Savat bo'sh. <a href="{% url 'products:list' %}">Xarid qilish</a></p>
+{% endif %}
+{% endblock %}

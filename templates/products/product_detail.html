@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<a href="{% url 'products:list' %}" class="small">&larr; Barcha mahsulotlar</a>
+<div class="card mt-3"><div class="card-body">
+  <h1 class="h3">{{ product.name }}</h1>
+  <p class="fs-4 fw-bold">{{ product.price }} so'm</p>
+  <p>{{ product.description|default:"Tavsif yo'q"|linebreaksbr }}</p>
+  <form action="{% url 'orders:cart_add' product.pk %}" method="post" class="d-flex gap-2" style="max-width:300px">{% csrf_token %}
+    <input type="number" name="quantity" value="1" min="1" class="form-control">
+    <button class="btn btn-primary text-nowrap">Savatga qo'shish</button>
+  </form>
+</div></div>
+{% endblock %}
